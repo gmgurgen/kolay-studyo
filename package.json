@@ -1,0 +1,50 @@
+{
+  "name": "kolay-studyo",
+  "productName": "Kolay Stüdyo",
+  "version": "1.2.1",
+  "description": "YouTube indirme, müzik çıkarma ve slayt yapma",
+  "main": "src/main.js",
+  "author": "Aile",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "fetch-win-ffmpeg": "node scripts/fetch-win-ffmpeg.js",
+    "dist:win": "npm run fetch-win-ffmpeg && electron-builder --win nsis --x64"
+  },
+  "build": {
+    "appId": "aile.kolaystudyo",
+    "productName": "Kolay Stüdyo",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/win",
+        "to": "bin",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kolay Stüdyo",
+      "runAfterFinish": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

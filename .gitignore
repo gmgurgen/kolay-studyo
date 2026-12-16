@@ -1,0 +1,9 @@
+# Bağımlılıklar (npm install ile geri gelir)
+node_modules/
+# Derleme çıktıları (npm run dist:win ile yeniden üretilir)
+dist/
+# Windows ffmpeg (npm run fetch-win-ffmpeg ile indirilir, 81 MB)
+vendor/
+# Sistem dosyaları
+.DS_Store
+Thumbs.db
