@@ -38,7 +38,39 @@ app.whenReady().then(() => {
   createWindow();
   M.cleanupTemp();
   T.ensureYtdlp().catch(() => {}); // ilk açılışta arka planda hazırla
+  setupAutoUpdate();
 });
+
+// ---- Otomatik güncelleme ----
+// Yeni sürüm GitHub'da yayınlanınca arka planda sessizce indirilir.
+// İndirme bitince kullanıcıya sorulur; "Sonra" derse uygulama kapanırken kurulur.
+let pendingUpdate = null;
+let updater = null;
+ipcMain.handle('update-install', () => {
+  if (!updater || !pendingUpdate || busy) return false; // iş sürerken kapatma
+  T.cancelAll();
+  setImmediate(() => updater.quitAndInstall(true, true)); // sessiz kur, sonra yeniden aç
+  return true;
+});
+function setupAutoUpdate() {
+  if (!app.isPackaged) return; // geliştirirken çalışmaz
+  let autoUpdater;
+  try { ({ autoUpdater } = require('electron-updater')); } catch { return; }
+  updater = autoUpdater;
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.logger = null;
+  autoUpdater.on('error', () => {}); // internet yoksa vb. sessizce geç, kullanıcıyı korkutma
+  autoUpdater.on('update-downloaded', (info) => {
+    pendingUpdate = { version: info.version };
+    if (win) win.webContents.send('update-ready', pendingUpdate);
+  });
+  const check = () => autoUpdater.checkForUpdates().catch(() => {});
+  setTimeout(check, 15 * 1000);            // açılıştan biraz sonra
+  setInterval(check, 4 * 60 * 60 * 1000);  // açık kalırsa 4 saatte bir
+}
+ipcMain.handle('update-pending', () => pendingUpdate);
+ipcMain.handle('app-version', () => app.getVersion());
 app.on('window-all-closed', () => app.quit());
 app.on('before-quit', () => T.cancelAll()); // pencere kapanınca arkada iş kalmasın
 

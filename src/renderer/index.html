@@ -48,6 +48,7 @@
     <span><svg><use href="#i-folder"/></svg> Dosyalarınız: Belgeler / Kolay Stüdyo</span>
     <button class="btn amber" data-act="folder">Klasörü aç</button>
   </div>
+  <small class="version" id="appVersion"></small>
 </section>
 
 <!-- YOUTUBE -->
@@ -170,6 +171,17 @@
     <span class="pct" id="progPct">0%</span>
     <small class="hint" id="progHint">Bu sırada bilgisayarı kapatmayın.</small>
     <button class="link center" id="progCancel">Vazgeç</button>
+  </div>
+</div>
+
+<!-- YENİ SÜRÜM HAZIR -->
+<div class="modal hidden" id="updModal">
+  <div class="box">
+    <span class="donebubble"><svg><use href="#i-sparkle"/></svg></span>
+    <b class="ptitle">Yeni sürüm hazır</b>
+    <small class="hint" id="updText">Uygulama birkaç saniyeliğine kapanıp yeniden açılacak.</small>
+    <button class="btn teal big wide" id="updNow">Şimdi güncelle</button>
+    <button class="link center" id="updLater">Sonra (kapatınca kendiliğinden güncellenir)</button>
   </div>
 </div>
 

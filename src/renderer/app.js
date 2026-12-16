@@ -563,3 +563,24 @@ $('#sGo').onclick = async () => {
 };
 
 renderThumbs();
+
+// ---------- Sürüm ve otomatik güncelleme ----------
+api.appVersion().then((v) => { $('#appVersion').textContent = 'Sürüm ' + v; });
+let updInfo = null, updAsked = false;
+function maybeAskUpdate() {
+  // Bir iş sürerken ya da başka bir pencere açıkken araya girme; iş bitince tekrar denenir.
+  const otherOpen = $$('.modal').some((m) => m.id !== 'updModal' && !m.classList.contains('hidden'));
+  if (!updInfo || updAsked || working || otherOpen) return;
+  updAsked = true;
+  $('#updText').textContent = `Sürüm ${updInfo.version} indirildi. Uygulama birkaç saniyeliğine kapanıp yeniden açılacak.`;
+  $('#updModal').classList.remove('hidden');
+}
+api.onUpdateReady((info) => { updInfo = info; maybeAskUpdate(); });
+api.updatePending().then((info) => { if (info) { updInfo = info; maybeAskUpdate(); } });
+setInterval(maybeAskUpdate, 5000);
+$('#updNow').onclick = async () => {
+  const ok = await api.installUpdate();
+  if (ok) { $('#updNow').disabled = true; $('#updNow').textContent = 'Güncelleniyor…'; }
+  else { $('#updModal').classList.add('hidden'); updAsked = false; } // bir iş sürüyor: bitince tekrar sorulur
+};
+$('#updLater').onclick = () => $('#updModal').classList.add('hidden');

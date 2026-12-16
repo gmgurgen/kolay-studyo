@@ -200,3 +200,8 @@ h3 small { font-weight: 400; color: var(--muted); font-size: 16px; }
   #slide .phead .btn:not(.ghost) { width: 100%; padding: 10px 8px; }
 }
 @media (max-width: 1150px) { .side h3 { font-size: 17px; } .side h3 small { font-size: 14px; } }
+
+/* Sürüm etiketi ve güncelleme penceresi */
+.version { display: block; margin-top: 18px; text-align: right; color: var(--muted); font-size: 14px; }
+#updModal .btn.wide { width: 100%; margin-top: 18px; }
+#updModal .donebubble { background: #26215C; color: #FAC775; }

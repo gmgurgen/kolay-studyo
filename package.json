@@ -1,7 +1,7 @@
 {
   "name": "kolay-studyo",
   "productName": "Kolay Stüdyo",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "YouTube indirme, müzik çıkarma ve slayt yapma",
   "main": "src/main.js",
   "author": "Aile",
@@ -9,7 +9,8 @@
   "scripts": {
     "start": "electron .",
     "fetch-win-ffmpeg": "node scripts/fetch-win-ffmpeg.js",
-    "dist:win": "npm run fetch-win-ffmpeg && electron-builder --win nsis --x64"
+    "dist:win": "npm run fetch-win-ffmpeg && electron-builder --win nsis --x64 --publish never",
+    "release": "npm run fetch-win-ffmpeg && electron-builder --win nsis --x64 --publish always"
   },
   "build": {
     "appId": "aile.kolaystudyo",
@@ -30,11 +31,18 @@
         ]
       }
     ],
+    "publish": {
+      "provider": "github",
+      "owner": "gmgurgen",
+      "repo": "kolay-studyo",
+      "releaseType": "release"
+    },
     "win": {
       "target": "nsis",
       "icon": "build/icon.png"
     },
     "nsis": {
+      "artifactName": "Kolay-Studyo-Kurulum-${version}.${ext}",
       "oneClick": true,
       "perMachine": false,
       "createDesktopShortcut": "always",
@@ -46,5 +54,8 @@
   "devDependencies": {
     "electron": "^45.7.0",
     "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }
