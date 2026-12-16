@@ -10,7 +10,7 @@
     "start": "electron .",
     "fetch-win-ffmpeg": "node scripts/fetch-win-ffmpeg.js",
     "dist:win": "npm run fetch-win-ffmpeg && electron-builder --win nsis --x64 --publish never",
-    "release": "npm run fetch-win-ffmpeg && electron-builder --win nsis --x64 --publish always"
+    "release": "node scripts/release.js"
   },
   "build": {
     "appId": "aile.kolaystudyo",

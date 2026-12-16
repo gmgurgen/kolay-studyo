@@ -29,9 +29,9 @@ npm run dist:win     # Windows kurulum dosyası üret -> dist/ (yayınlamaz)
 2. Değişiklikleri kaydedip GitHub'a gönderin.
 3. Yayınlayın (GitHub girişi `gh` ile yapılmış olmalı):
 ```bash
-GH_TOKEN=$(gh auth token) npm run release
+npm run release
 ```
-Bu komut kurulum dosyasını üretip GitHub'da yeni bir sürüm (release) olarak yükler. Kurulu uygulamalar birkaç saat içinde kendiliğinden günceller.
+Bu komut önce her şeyin kaydedilip gönderildiğini kontrol eder, temiz bir kurulum dosyası üretir, güncelleme bilgisinin (latest.yml) dosyayla uyuştuğunu doğrular ve GitHub'da yeni bir sürüm (release) olarak yükler. Kurulu uygulamalar birkaç saat içinde kendiliğinden günceller.
 
 ## Notlar
 - Slayt videosu: 1080p H.264, ekran kartı hızlandırması varsa onu kullanır (NVIDIA/Intel/AMD), yoksa işlemciyle hızlı ayar.
